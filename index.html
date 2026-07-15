@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hunza Valley — Where Heaven Meets Earth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --midnight: #0B1120;
+      --deep-blue: #111827;
+      --gold: #C9913A;
+      --gold-light: #E8B96A;
+      --pine: #2D5016;
+      --mist: #8BA3B8;
+      --glacier: #F0F4F8;
+      --white: #FFFFFF;
+      --card-bg: rgba(255,255,255,0.06);
+      --glass: rgba(11,17,32,0.72);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--midnight);
+      color: var(--glacier);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 5%;
+      background: transparent;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(11,17,32,0.92);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 2px 30px rgba(0,0,0,0.5);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.5px;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(240,244,248,0.85);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color 0.25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--midnight) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 2rem;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      transition: background 0.25s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .nav-cta::after { display: none !important; }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(11,17,32,0.35) 0%, rgba(11,17,32,0.6) 60%, var(--midnight) 100%),
+        url('https://images.unsplash.com/photo-1589553416260-f586c8f1514f?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+      transform: scale(1.06);
+      animation: heroZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.06); }
+      to   { transform: scale(1.0); }
+    }
+
+    /* Mountain silhouette SVG overlay */
+    .mountain-svg {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    /* Floating petals */
+    .petals-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      top: -60px;
+      width: 10px; height: 10px;
+      border-radius: 0 60% 0 60%;
+      background: rgba(201,145,58,0.55);
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(-60px) rotate(0deg);   opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      padding: 0 1.5rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--white);
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.55s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: rgba(240,244,248,0.8);
+      line-height: 1.7;
+      max-width: 560px;
+      margin: 0 auto 2.4rem;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 1.05s forwards;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--midnight);
+      padding: 0.85rem 2rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 6px 24px rgba(201,145,58,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(201,145,58,0.45);
+    }
+    .btn-outline {
+      border: 1.5px solid rgba(240,244,248,0.5);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: border-color 0.25s, background 0.25s, transform 0.2s;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 100px 5%; }
+    .section-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .section-desc {
+      color: var(--mist);
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 560px;
+      font-weight: 300;
+    }
+
+    /* ─── ABOUT / HIGHLIGHTS ─── */
+    #about {
+      background: var(--deep-blue);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .about-image-stack {
+      position: relative;
+      height: 520px;
+    }
+    .about-img-main {
+      position: absolute;
+      top: 0; left: 0;
+      width: 80%; height: 80%;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 55%; height: 50%;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 4px solid var(--deep-blue);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+    }
+    .about-badge {
+      position: absolute;
+      bottom: 14%; left: -4%;
+      background: var(--gold);
+      color: var(--midnight);
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      box-shadow: 0 12px 36px rgba(201,145,58,0.3);
+      z-index: 2;
+    }
+    .about-badge strong { display: block; font-size: 2rem; font-weight: 700; line-height: 1; }
+    .about-badge span { font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+    .about-text .section-desc { max-width: 100%; margin-bottom: 1.8rem; }
+    .stats-row {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.2rem;
+    }
+    .stat-item strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .stat-item span {
+      font-size: 0.8rem;
+      color: var(--mist);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* ─── GALLERY STRIP ─── */
+    #gallery {
+      padding: 0;
+      overflow: hidden;
+    }
+    .gallery-strip {
+      display: flex;
+      gap: 6px;
+      height: 380px;
+    }
+    .gallery-img {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: flex 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+    .gallery-img:hover { flex: 2.2; }
+    .gallery-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s;
+    }
+    .gallery-img:hover img { transform: scale(1.04); }
+    .gallery-img .g-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1rem;
+      background: linear-gradient(to top, rgba(11,17,32,0.85), transparent);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.35s;
+      letter-spacing: 0.5px;
+    }
+    .gallery-img:hover .g-label { opacity: 1; }
+
+    /* ─── TOUR PACKAGES ─── */
+    #packages {
+      background: var(--midnight);
+    }
+    .packages-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 4rem;
+    }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.6rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .pkg-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      position: relative;
+    }
+    .pkg-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      border-color: rgba(201,145,58,0.35);
+    }
+    .pkg-img {
+      height: 210px;
+      overflow: hidden;
+      position: relative;
+    }
+    .pkg-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .pkg-card:hover .pkg-img img { transform: scale(1.06); }
+    .pkg-badge {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: var(--gold);
+      color: var(--midnight);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 2rem;
+    }
+    .pkg-body {
+      padding: 1.5rem;
+    }
+    .pkg-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .pkg-body p {
+      font-size: 0.875rem;
+      color: var(--mist);
+      line-height: 1.65;
+      margin-bottom: 1.2rem;
+    }
+    .pkg-meta {
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 1.4rem;
+    }
+    .pkg-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.78rem;
+      color: rgba(139,163,184,0.8);
+    }
+    .pkg-meta .icon {
+      width: 14px; height: 14px;
+      fill: var(--gold);
+    }
+    .pkg-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 1rem;
+    }
+    .pkg-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .pkg-price sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: var(--mist);
+      font-weight: 400;
+    }
+    .pkg-btn {
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      padding: 0.5rem 1.1rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    .pkg-btn:hover {
+      background: var(--gold);
+      color: var(--midnight);
+    }
+    .pkg-featured .pkg-body { background: linear-gradient(135deg, rgba(201,145,58,0.08), transparent); }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: var(--deep-blue);
+    }
+    .contact-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info .section-desc { margin-bottom: 2.5rem; }
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 1.1rem 1.3rem;
+      transition: border-color 0.25s;
+    }
+    .contact-card:hover { border-color: rgba(201,145,58,0.4); }
+    .contact-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(201,145,58,0.15);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-icon svg { width: 18px; height: 18px; fill: var(--gold); }
+    .contact-card h4 {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+    .contact-card p {
+      font-size: 0.9rem;
+      color: var(--glacier);
+      line-height: 1.5;
+    }
+    .contact-form {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 2.2rem;
+    }
+    .contact-form h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      margin-bottom: 1.6rem;
+    }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--mist);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.3px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: var(--glacier);
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(139,163,184,0.5); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group select option { background: var(--deep-blue); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .form-submit {
+      width: 100%;
+      background: var(--gold);
+      color: var(--midnight);
+      border: none;
+      padding: 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+      margin-top: 0.5rem;
+      letter-spacing: 0.3px;
+    }
+    .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #070C15;
+      padding: 4rem 5% 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer-brand .nav-logo { display: inline-block; margin-bottom: 1rem; font-size: 1.4rem; }
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--mist);
+      line-height: 1.7;
+      max-width: 260px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1.4rem;
+    }
+    .social-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--mist);
+      text-decoration: none;
+      font-size: 0.75rem;
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-col h5 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul li a {
+      color: var(--mist);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.25s;
+    }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: rgba(139,163,184,0.55);
+    }
+    .footer-bottom a {
+      color: rgba(139,163,184,0.55);
+      text-decoration: none;
+    }
+    .footer-bottom a:hover { color: var(--gold); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-image-stack { height: 340px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .gallery-strip { height: 260px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .stats-row { flex-wrap: wrap; gap: 1.2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      section { padding: 70px 4%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Hunza<span>Valley</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+
+    <!-- Floating petals -->
+    <div class="petals-container" id="petals"></div>
+
+    <!-- Mountain SVG silhouette -->
+    <svg class="mountain-svg" viewBox="0 0 1440 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,200 L0,160 L80,100 L160,140 L260,60 L360,130 L440,50 L540,120 L640,30 L740,110 L840,45 L940,120 L1040,55 L1140,110 L1240,70 L1360,130 L1440,90 L1440,200 Z" fill="#0B1120"/>
+    </svg>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Pakistan · Gilgit-Baltistan · 2,438m</p>
+      <h1 class="hero-title">Where Heaven<br /><em>Meets Earth</em></h1>
+      <p class="hero-sub">Hunza Valley is one of the world's most spectacular destinations — a realm of glaciers, ancient forts, and apricot blossoms framed by some of the highest peaks on the planet.</p>
+      <div class="hero-buttons">
+        <a href="#packages" class="btn-primary">Explore Packages</a>
+        <a href="#about" class="btn-outline">Discover More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ABOUT ══════════ -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-image-stack reveal">
+        <img class="about-img-main" src="https://images.unsplash.com/photo-1585409677983-0f6c41ca9c3b?auto=format&fit=crop&w=800&q=80" alt="Hunza Valley Landscape" />
+        <img class="about-img-accent" src="https://images.unsplash.com/photo-1622396481328-9b1b78cdd9fd?auto=format&fit=crop&w=600&q=80" alt="Attabad Lake" />
+        <div class="about-badge">
+          <strong>5K+</strong>
+          <span>Happy Travelers</span>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <p class="section-eyebrow">About Hunza Valley</p>
+        <h2 class="section-title">A Kingdom Above the Clouds</h2>
+        <p class="section-desc">Nestled among the Karakoram, Hindu Kush, and Himalayan ranges, Hunza is a valley of extraordinary beauty. The legendary Silk Road passed through here, and today the famous Karakoram Highway brings travellers to discover its emerald lakes, ancient Baltit Fort, and warm hospitality.</p>
+        <p class="section-desc" style="margin-top:1rem;">Every season offers a different miracle — cherry blossoms in spring, vivid alpine meadows in summer, golden apricots in autumn, and a snow-capped silence in winter.</p>
+        <div class="stats-row">
+          <div class="stat-item"><strong>7,788m</strong><span>Rakaposhi Peak</span></div>
+          <div class="stat-item"><strong>26km</strong><span>Attabad Lake</span></div>
+          <div class="stat-item"><strong>900+</strong><span>Years of History</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ GALLERY STRIP ══════════ -->
+  <div id="gallery">
+    <div class="gallery-strip">
+      <div class="gallery-img">
+        <img src="https://images.unsplash.com/photo-1589553416260-f586c8f1514f?auto=format&fit=crop&w=600&q=80" alt="Hunza River" />
+        <span class="g-label">Hunza River & Karakoram Highway</span>
+      </div>
+      <div class="gallery-img">
+        <img src="https://images.unsplash.com/photo-1622396481328-9b1b78cdd9fd?auto=format&fit=crop&w=600&q=80" alt="Attabad Lake" />
+        <span class="g-label">Attabad Lake — Turquoise Marvel</span>
+      </div>
+      <div class="gallery-img">
+        <img src="https://images.unsplash.com/photo-1585409677983-0f6c41ca9c3b?auto=format&fit=crop&w=600&q=80" alt="Mountain Village" />
+        <span class="g-label">Traditional Stone Villages</span>
+      </div>
+      <div class="gallery-img">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80" alt="Mountain peaks" />
+        <span class="g-label">Karakoram Peaks at Dusk</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ TOUR PACKAGES ══════════ -->
+  <section id="packages">
+    <div class="packages-header reveal">
+      <p class="section-eyebrow">Tour Packages</p>
+      <h2 class="section-title">Curated Journeys into Hunza</h2>
+      <p class="section-desc" style="margin:0 auto;">From weekend escapes to deep Karakoram expeditions — we have a journey for every kind of adventurer.</p>
+    </div>
+    <div class="packages-grid">
+
+      <div class="pkg-card reveal">
+        <div class="pkg-img">
+          <img src="https://images.unsplash.com/photo-1589553416260-f586c8f1514f?auto=format&fit=crop&w=700&q=80" alt="Classic Hunza Tour" />
+          <span class="pkg-badge">Most Popular</span>
+        </div>
+        <div class="pkg-body">
+          <h3>Classic Hunza Explorer</h3>
+          <p>Discover Baltit Fort, Altit Fort, Eagle's Nest viewpoint, and the legendary Attabad Lake on this perfectly paced 5-day adventure.</p>
+          <div class="pkg-meta">
+            <span>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+              Hunza, GB
+            </span>
+            <span>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+              5 Days / 4 Nights
+            </span>
+            <span>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              2–12 Persons
+            </span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">$349 <sub>/person</sub></div>
+            <a href="#contact" class="pkg-btn">Book Tour</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card pkg-featured reveal">
+        <div class="pkg-img">
+          <img src="https://images.unsplash.com/photo-1622396481328-9b1b78cdd9fd?auto=format&fit=crop&w=700&q=80" alt="Lake & Glacier Tour" />
+          <span class="pkg-badge">Premium</span>
+        </div>
+        <div class="pkg-body">
+          <h3>Lakes & Glacier Trek</h3>
+          <p>Journey from Attabad's turquoise waters to the Batura Glacier — an immersive 8-day experience blending culture, trekking, and pure wilderness.</p>
+          <div class="pkg-meta">
+            <span>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+              Hunza · Passu
+            </span>
+            <span>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+              8 Days / 7 Nights
+            </span>
+            <span>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              4–10 Persons
+            </span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">$590 <sub>/person</sub></div>
+            <a href="#contact" class="pkg-btn">Book Tour</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-img">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=700&q=80" alt="Karakoram Expedition" />
+          <span class="pkg-badge">Adventure</span>
+        </div>
+        <div class="pkg-body">
+          <h3>Karakoram Grand Expedition</h3>
+          <p>The ultimate journey along the KKH: from Gilgit to Khunjerab Pass bordering China — 12 days of pure high-altitude adventure and ancient Silk Road history.</p>
+          <div class="pkg-meta">
+            <span>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+              Gilgit · Khunjerab
+            </span>
+            <span>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+              12 Days / 11 Nights
+            </span>
+            <span>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              2–8 Persons
+            </span>
+          </div>
+          <div class="pkg-footer">
+            <div class="pkg-price">$890 <sub>/person</sub></div>
+            <a href="#contact" class="pkg-btn">Book Tour</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ CONTACT ══════════ -->
+  <section id="contact">
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <p class="section-eyebrow">Contact Us</p>
+        <h2 class="section-title">Plan Your Dream Journey</h2>
+        <p class="section-desc">Our local Hunza guides and travel experts are ready to craft a personalised itinerary just for you. Reach out — your adventure begins here.</p>
+
+        <div class="contact-cards">
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+            </div>
+            <div>
+              <h4>Location</h4>
+              <p>Karimabad, Hunza Valley<br />Gilgit-Baltistan, Pakistan</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div>
+              <h4>Phone / WhatsApp</h4>
+              <p>+92 (0) 300 123 4567<br />+92 (0) 315 987 6543</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div>
+              <h4>Email</h4>
+              <p>hello@hunzavalleytours.pk<br />bookings@hunzavalleytours.pk</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+            </div>
+            <div>
+              <h4>Office Hours</h4>
+              <p>Mon – Sat: 8:00 AM – 8:00 PM<br />Sunday: 10:00 AM – 5:00 PM (PKT)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <h3>Send an Enquiry</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Ahmad" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Khan" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" placeholder="+92 300 000 0000" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Package</label>
+          <select>
+            <option value="">— Select a package —</option>
+            <option>Classic Hunza Explorer (5 Days)</option>
+            <option>Lakes & Glacier Trek (8 Days)</option>
+            <option>Karakoram Grand Expedition (12 Days)</option>
+            <option>Custom / Private Tour</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us your travel dates, group size, or any special requirements…"></textarea>
+        </div>
+        <button class="form-submit">Send Enquiry →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo">Hunza<span>Valley</span></a>
+        <p>Crafting unforgettable journeys into Pakistan's most breathtaking mountain paradise since 2015. Locally owned, globally loved.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Facebook">f</a>
+          <a href="#" class="social-btn" aria-label="Instagram">ig</a>
+          <a href="#" class="social-btn" aria-label="WhatsApp">wa</a>
+          <a href="#" class="social-btn" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Destinations</h5>
+        <ul>
+          <li><a href="#">Karimabad</a></li>
+          <li><a href="#">Attabad Lake</a></li>
+          <li><a href="#">Passu Cones</a></li>
+          <li><a href="#">Khunjerab Pass</a></li>
+          <li><a href="#">Batura Glacier</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Tours</h5>
+        <ul>
+          <li><a href="#">Classic Explorer</a></li>
+          <li><a href="#">Lake & Glacier Trek</a></li>
+          <li><a href="#">Grand Expedition</a></li>
+          <li><a href="#">Cherry Blossom Tour</a></li>
+          <li><a href="#">Custom Packages</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Guides</a></li>
+          <li><a href="#">Travel Tips</a></li>
+          <li><a href="#">Photo Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 HunzaValley Tours. All rights reserved.</p>
+      <p><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a></p>
+    </div>
+  </footer>
+
+  <!-- ══════════ SCRIPTS ══════════ -->
+  <script>
+    // Navbar scroll effect
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Generate floating petals
+    const petalContainer = document.getElementById('petals');
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (6 + Math.random() * 10) + 's';
+      p.style.animationDelay = (Math.random() * 12) + 's';
+      p.style.width = p.style.height = (6 + Math.random() * 8) + 'px';
+      p.style.opacity = (0.3 + Math.random() * 0.5).toString();
+      petalContainer.appendChild(p);
+    }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, idx) => {
+        if (e.isIntersecting) {
+          // stagger siblings
+          const siblings = [...e.target.parentElement.querySelectorAll('.reveal')];
+          const i = siblings.indexOf(e.target);
+          setTimeout(() => e.target.classList.add('visible'), i * 120);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

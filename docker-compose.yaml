@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  ap1:
+    build: .
+    environment:
+      - APP_NAME=APP1
+    restart: always
+    networks:
+      - shared-network
+
+  ap2:
+    build: .
+    environment:
+      - APP_NAME=APP2
+    restart: always
+    networks:
+      - shared-network
+
+  ap3:
+    build: .
+    environment:
+      - APP_NAME=APP3
+    restart: always
+    networks:
+      - shared-network
+
+networks:
+  shared-network:
+    external: true
+    

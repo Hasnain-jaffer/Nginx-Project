@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  nginx-proxy:
+    image: nginx:latest
+    ports:
+      - "8080:8080"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx-certificate:/etc/nginx/certs:ro
+    restart: always
+    networks:
+      - shared-network
+
+networks:
+  shared-network:
+    external: true
+    
